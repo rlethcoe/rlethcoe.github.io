@@ -84,6 +84,7 @@
     .sun { background: linear-gradient(135deg, #5c1d1a, #df592b 53%, #ffc45c); }
     .protein { background: linear-gradient(135deg, #225638, #519347 54%, #b6cc63); }
     .earth { background: linear-gradient(135deg, #124653, #1d847c 54%, #7cc990); }
+    .cover-prepping { background-color: #1c426b; background-image: url("https://drive.google.com/thumbnail?id=1A2JgHsN3sJ6aTS3gweA3Qc9F2dFsdSr8&sz=w800"); }
     .cover-pizza { background-color: #733317; background-image: url("https://drive.google.com/thumbnail?id=18-r1XpfPX0LHOsX4fNKLWxA4J0aIDfT5&sz=w800"); }
     .cover-walk { background-image: url("https://drive.google.com/thumbnail?id=1qBmaIfxXaTXJ_5vYHVqJt7G8qL9Dac6b&sz=w800"); }
     .card-body .card-studied { margin: 0 0 6px; color: var(--text-muted); font-size: .78rem; font-weight: 600; letter-spacing: .08em; line-height: 1.3; text-transform: uppercase; }
@@ -193,6 +194,13 @@
 
     <section class="grid-wrap" aria-label="ESL 2 class lessons">
       <div class="grid">
+      <article class="card">
+        <a class="thumb cover cover-prepping" href="https://breakingnewsenglish.com/2611/261126-prepping.html" target="_blank" rel="noopener noreferrer" data-lesson-id="prepping" aria-label="Open the emergency preparedness lesson details">
+          <span class="thumb-word">Emergency<br>Prep</span>
+        </a>
+        <div class="card-body"><p class="card-studied">December 5, 2026</p><h2>Governments asking people to prep for emergencies</h2><p>European governments ask families to keep three days of food and water in case of an emergency.</p></div>
+        <footer class="card-footer"><div class="footer-actions"><a class="lesson-link" href="https://breakingnewsenglish.com/2611/261126-prepping.html" target="_blank" rel="noopener noreferrer">Open article</a><a class="kahoot-link" href="https://create.kahoot.it/details/dad19e61-8ec7-4aac-a49f-6bfbf4a20d30" target="_blank" rel="noopener noreferrer">Study with Kahoot</a></div></footer>
+      </article>
       <article class="card">
         <a class="thumb cover cover-pizza" href="https://breakingnewsenglish.com/2611/261109-pineapple-on-pizza.html" target="_blank" rel="noopener noreferrer" data-lesson-id="pizza" aria-label="Open the pineapple pizza lesson details">
           <span class="thumb-word">Pineapple<br>Pizza</span>
@@ -326,6 +334,20 @@
 
   <script>
     const lessons = {
+      prepping: {
+        date: "December 5, 2026",
+        title: "Governments asking people to prep for emergencies",
+        summary: "European governments ask families to keep three days of food and water in case of an emergency.",
+        source: "https://breakingnewsenglish.com/2611/261126-prepping.html",
+        kahoot: "https://create.kahoot.it/details/dad19e61-8ec7-4aac-a49f-6bfbf4a20d30",
+        driveDecks: [
+          { id: "1uPUIdhxFglVKr9WJGWHshnOmbrHWiCI1", label: "Vocabulary slides" },
+          { id: "1A2JgHsN3sJ6aTS3gweA3Qc9F2dFsdSr8", label: "Article summary slides" }
+        ],
+        slides: [],
+        showSentences: false,
+        sentences: []
+      },
       pizza: {
         date: "November 21, 2026",
         title: "Chef fired for refusing to put pineapple on pizza",
@@ -506,6 +528,24 @@
     function renderCarousel() {
       carouselFrame.replaceChildren();
       carouselDots.replaceChildren();
+      if (activeLesson.driveDecks) {
+        for (const deck of activeLesson.driveDecks) {
+          const heading = document.createElement("h3");
+          heading.textContent = deck.label;
+          const embed = document.createElement("div");
+          embed.className = "canva-embed";
+          const frame = document.createElement("iframe");
+          frame.src = `https://drive.google.com/file/d/${deck.id}/preview`;
+          frame.title = `${activeLesson.title}: ${deck.label}`;
+          frame.loading = "lazy";
+          frame.allow = "fullscreen";
+          frame.allowFullscreen = true;
+          embed.append(frame);
+          carouselFrame.append(heading, embed);
+        }
+        carouselStatus.textContent = "Use the controls inside each deck";
+        return;
+      }
       const embedUrl = activeLesson.canva || (activeLesson.drive ? `https://drive.google.com/file/d/${activeLesson.drive}/preview` : "");
       if (embedUrl) {
         const embed = document.createElement("div");
