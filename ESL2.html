@@ -84,6 +84,8 @@
     .sun { background: linear-gradient(135deg, #5c1d1a, #df592b 53%, #ffc45c); }
     .protein { background: linear-gradient(135deg, #225638, #519347 54%, #b6cc63); }
     .earth { background: linear-gradient(135deg, #124653, #1d847c 54%, #7cc990); }
+    .holidays { background: linear-gradient(135deg, #0f3d2e, #1f7a55 54%, #b8d8c4); }
+    .slopaganda { background: linear-gradient(135deg, #2b1746, #6b3fa0 54%, #d08bd6); }
     .cover-prepping { background-color: #1c426b; background-image: url("https://drive.google.com/thumbnail?id=1A2JgHsN3sJ6aTS3gweA3Qc9F2dFsdSr8&sz=w800"); }
     .cover-pizza { background-color: #733317; background-image: url("https://drive.google.com/thumbnail?id=18-r1XpfPX0LHOsX4fNKLWxA4J0aIDfT5&sz=w800"); }
     .cover-walk { background-image: url("https://drive.google.com/thumbnail?id=1qBmaIfxXaTXJ_5vYHVqJt7G8qL9Dac6b&sz=w800"); }
@@ -194,6 +196,20 @@
 
     <section class="grid-wrap" aria-label="ESL 2 class lessons">
       <div class="grid">
+      <article class="card">
+        <a class="thumb holidays" href="documents/esl2-december-holidays-worksheet.pdf" target="_blank" rel="noopener noreferrer" data-lesson-id="holidays" aria-label="Open the December holidays lesson details">
+          <span class="thumb-word">December<br>Holidays</span>
+        </a>
+        <div class="card-body"><p class="card-studied">December 19, 2026</p><h2>December holidays around the world</h2><p>We wrote about December holidays in our countries.</p></div>
+        <footer class="card-footer"><div class="footer-actions"><a class="kahoot-link" href="documents/esl2-december-holidays-worksheet.pdf" target="_blank" rel="noopener noreferrer">Open worksheet (PDF)</a></div></footer>
+      </article>
+      <article class="card">
+        <a class="thumb slopaganda" href="https://breakingnewsenglish.com/2612/261203-slopaganda.html" target="_blank" rel="noopener noreferrer" data-lesson-id="slopaganda" aria-label="Open the slopaganda lesson details">
+          <span class="thumb-word">Slopaganda</span>
+        </a>
+        <div class="card-body"><p class="card-studied">December 12, 2026</p><h2>Oxford Word of the Year 2026 is 'slopaganda'</h2><p>Oxford chose a word for low-quality propaganda that AI tools make and people share online.</p></div>
+        <footer class="card-footer"><div class="footer-actions"><a class="lesson-link" href="https://breakingnewsenglish.com/2612/261203-slopaganda.html" target="_blank" rel="noopener noreferrer">Open article</a></div></footer>
+      </article>
       <article class="card">
         <a class="thumb cover cover-prepping" href="https://breakingnewsenglish.com/2611/261126-prepping.html" target="_blank" rel="noopener noreferrer" data-lesson-id="prepping" aria-label="Open the emergency preparedness lesson details">
           <span class="thumb-word">Emergency<br>Prep</span>
@@ -334,6 +350,26 @@
 
   <script>
     const lessons = {
+      holidays: {
+        date: "December 19, 2026",
+        title: "December holidays around the world",
+        summary: "We wrote about December holidays in our countries.",
+        source: "documents/esl2-december-holidays-worksheet.pdf",
+        sourceLabel: "Open worksheet (PDF)",
+        noSlides: true,
+        slides: [],
+        showSentences: false,
+        sentences: []
+      },
+      slopaganda: {
+        date: "December 12, 2026",
+        title: "Oxford Word of the Year 2026 is 'slopaganda'",
+        summary: "Oxford chose a word for low-quality propaganda that AI tools make and people share online.",
+        source: "https://breakingnewsenglish.com/2612/261203-slopaganda.html",
+        slides: [],
+        showSentences: false,
+        sentences: []
+      },
       prepping: {
         date: "December 5, 2026",
         title: "Governments asking people to prep for emergencies",
@@ -564,9 +600,9 @@
       if (!activeLesson.slides.length) {
         const pending = document.createElement("div");
         pending.className = "slides-pending";
-        pending.innerHTML = `<div><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg><p>Notebook slides and a cover image will be added for this lesson.</p></div>`;
+        pending.innerHTML = `<div><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg><p>${activeLesson.noSlides ? "We used a worksheet for this lesson." : "Notebook slides and a cover image will be added for this lesson."}</p></div>`;
         carouselFrame.append(pending);
-        carouselStatus.textContent = "Slides coming soon";
+        carouselStatus.textContent = activeLesson.noSlides ? "" : "Slides coming soon";
         return;
       }
 
@@ -625,6 +661,7 @@
       modalTitle.textContent = activeLesson.title;
       modalSummary.textContent = activeLesson.summary;
       sourceButton.href = activeLesson.source;
+      sourceButton.textContent = activeLesson.sourceLabel || "Open Breaking News English article";
       kahootButton.href = activeLesson.kahoot || "";
       kahootButton.hidden = !activeLesson.kahoot;
       sentenceSection.hidden = activeLesson.showSentences === false;
